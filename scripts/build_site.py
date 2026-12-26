@@ -350,7 +350,7 @@ def bars(pairs, cls="", fmt=big):
 
 # ---------- page writer
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
-GA4 = ""   # Google Analytics id. Empty = no analytics. The privacy page already describes it. Before filling it: read "Health privacy" in CLAUDE.md
+GA4 = "G-4KNSFZCLPH"   # Google Analytics id. Loaded directly, never through the Tag Manager container GTM-W5NR9VVK: that one also tracks clicks and forms and picks up emails. See "Health privacy" in CLAUDE.md
 NAV = [("/rankings/", "Rankings"), ("/price-changes/", "Price changes"), ("/medicare-spending/", "Medicare")]
 MEDNAV = [("/medicare-spending/", "What Medicare spends"), ("/states/", "By state"), ("/medicare-negotiated-prices/", "Negotiated prices"), ("/doctor-office-drugs/", "Doctor-office drugs")]
 DRUGNAV = [("/drugs/", "All drugs A-Z"), ("/brands/", "All brands A-Z"), ("/insulin/", "Insulin"), ("/inhalers/", "Inhalers"), ("/shortages/", "Shortages"), ("/recalls/", "Recalls"), ("/going-generic/", "Going generic")]
