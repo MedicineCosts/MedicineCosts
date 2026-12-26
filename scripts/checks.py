@@ -89,7 +89,7 @@ def check(f):
         bad.append(f"{p}: a link inside a link")
     if "/price-changes/2" not in p and (not p.startswith(("/drug/", "/brand/")) or sum(map(ord, p)) % 25 == 0):   # every kind of page, a sample of the drug pages
         z = Nest(); z.feed(t[t.index("<main"):t.index("</main>")]); bad += [f"{p}: a card inside a card ({x})" for x in z.bad]
-    if EMAIL.search(t):
+    if EMAIL.search(t.replace("hello@medicinecosts.com", "") if p == "/contact/" else t):   # the only address the owner allows, on the contact page only
         bad.append(f"{p}: email address")
     if re.search(r">\s*(None|nan|undefined|\{\{)|\bNone\b(?! in this)", text):
         bad.append(f"{p}: empty value shown")
