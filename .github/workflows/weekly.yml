@@ -1,0 +1,11 @@
+name: "Weekly: Medicaid prices"
+on:
+  schedule:
+    - cron: "37 13 * * 4"
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  go:
+    uses: ./.github/workflows/run.yml
+    with: {mode: weekly}
+    secrets: inherit

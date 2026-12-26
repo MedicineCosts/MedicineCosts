@@ -1,0 +1,1 @@
+{% macro freshness(sources) %}<ul>{% for n, ok, d, note in sources %}<li class="{{ 'ok' if ok else 'late' }}"><i aria-hidden="true"></i><span><b>{{ n }}</b>updated {{ d }}{{ note }}</span><em>{{ "On schedule" if ok else "Late" }}</em></li>{% endfor %}</ul>{% endmacro %}

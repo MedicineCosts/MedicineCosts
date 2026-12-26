@@ -1,0 +1,47 @@
+name: Update run
+on:
+  workflow_call:
+    inputs:
+      mode: {type: string, required: true}
+permissions: {contents: write}
+concurrency: {group: update, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14", cache: pip}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/raw
+            data/build/cards
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - run: pip install -r requirements.txt
+      - id: up
+        run: python scripts/update.py ${{ inputs.mode }} ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        env:
+          OPENFDA_KEY: ${{ secrets.OPENFDA_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      - name: Save history and the last-checked record
+        run: |
+          git config user.name "medicinecosts-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history data/state data/molecules data/last_checked.json
+          git commit -m "Data check: ${{ inputs.mode }}" || true
+          git pull --rebase && git push
+      # Nothing goes online until the repository variable LIVE is set to true (launch day)
+      - name: Publish
+        if: steps.up.outputs.deploy == 'true' && vars.LIVE == 'true'
+        run: npx --yes wrangler@4 pages deploy site --project-name=medicinecosts --branch=main && python scripts/indexnow.py
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      - name: Report failed sources (GitHub emails the owner)
+        if: steps.up.outputs.failed != ''
+        run: echo "Failed - ${{ steps.up.outputs.failed }}. Last good data was kept." && exit 1

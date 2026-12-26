@@ -1,0 +1,39 @@
+year,drug,ingredient,negotiated,list,list_year,basis
+2026,Januvia,sitagliptin,113,527,2023,list price
+2026,NovoLog; Fiasp,insulin aspart,119,495,2023,list price
+2026,Farxiga,dapagliflozin,178.5,556,2023,list price
+2026,Enbrel,etanercept,2355,7106,2023,list price
+2026,Jardiance,empagliflozin,197,573,2023,list price
+2026,Stelara,ustekinumab,4695,13836,2023,list price
+2026,Xarelto,rivaroxaban,197,517,2023,list price
+2026,Eliquis,apixaban,231,521,2023,list price
+2026,Entresto,sacubitril/valsartan,295,628,2023,list price
+2026,Imbruvica,ibrutinib,9319,14934,2023,list price
+2027,Ozempic; Rybelsus; Wegovy,semaglutide,274,959,2024,list price
+2027,Trelegy Ellipta,fluticasone furoate/umeclidinium/vilanterol,175,654,2024,list price
+2027,Xtandi,enzalutamide,7004,13480,2024,list price
+2027,Pomalyst,pomalidomide,8650,21744,2024,list price
+2027,Ofev,nintedanib,6350,12622,2024,list price
+2027,Ibrance,palbociclib,7871,15741,2024,list price
+2027,Linzess,linaclotide,136,539,2024,list price
+2027,Calquence,acalabrutinib,8600,14228,2024,list price
+2027,Austedo; Austedo XR,deutetrabenazine,4093,6623,2024,list price
+2027,Breo Ellipta,fluticasone furoate/vilanterol,67,397,2024,list price
+2027,Xifaxan,rifaximin,1000,2696,2024,list price
+2027,Vraylar,cariprazine,770,1376,2024,list price
+2027,Tradjenta,linagliptin,78,488,2024,list price
+2027,Janumet; Janumet XR,sitagliptin/metformin,80,526,2024,list price
+2027,Otezla; Otezla XR,apremilast,1650,4722,2024,list price
+2028,Trulicity,dulaglutide,150,965,2025,Medicare gross cost
+2028,Biktarvy,bictegravir/emtricitabine/tenofovir alafenamide,2600,4141,2025,Medicare gross cost
+2028,Orencia,abatacept,1750,4052,2025,Medicare gross cost
+2028,Cosentyx,secukinumab,2600,7835,2025,Medicare gross cost
+2028,Erleada,apalutamide,7004,14253,2025,Medicare gross cost
+2028,Kisqali,ribociclib,8650,15120,2025,Medicare gross cost
+2028,Entyvio,vedolizumab,2645,4035,2025,Medicare gross cost
+2028,Verzenio,abemaciclib,8650,15423,2025,Medicare gross cost
+2028,Lenvima,lenvatinib,12985,23878,2025,Medicare gross cost
+2028,Rexulti,brexpiprazole,780,1320,2025,Medicare gross cost
+2028,Tradjenta,linagliptin,81,469,2025,Medicare gross cost
+2028,Anoro Ellipta,umeclidinium/vilanterol,130,465,2025,Medicare gross cost
+2028,Cimzia,certolizumab pegol,1375,2195,2025,Medicare gross cost

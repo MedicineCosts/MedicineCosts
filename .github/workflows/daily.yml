@@ -1,0 +1,11 @@
+name: "Daily: FDA shortages and recalls"
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  go:
+    uses: ./.github/workflows/run.yml
+    with: {mode: daily}
+    secrets: inherit

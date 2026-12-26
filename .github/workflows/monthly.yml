@@ -1,0 +1,11 @@
+name: "Monthly: Medicare, Orange Book, limits, negotiated prices"
+on:
+  schedule:
+    - cron: "49 14 18 * *"
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  go:
+    uses: ./.github/workflows/run.yml
+    with: {mode: monthly}
+    secrets: inherit

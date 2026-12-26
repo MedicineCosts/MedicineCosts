@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% import "heroes.html" as h %}{% block main %}
+{{ h.money(h1, mh, hkey, hero) }}
+<section class="band ctabs mct" aria-label="Medicare drug lists">{% call(t) m.tabset(tabs) %}<h2>{{ t.h }}</h2><p class="lead">{{ t.p }}{% if t.url %} <a href="{{ t.url }}">Open the full page →</a>{% endif %}</p>{{ m.stable(t, t.rows[:25]) }}{% if t.rows|length > 25 %}<details class="rest"><summary>Show all {{ t.rows|length }}</summary>{{ m.stable(t, t.rows[25:]) }}</details>{% endif %}{% endcall %}</section>
+<section class="band">{{ m.share(path, h1, site) }}<p class="note" style="margin:16px 0 0">{{ source }}</p></section>
+{% endblock %}

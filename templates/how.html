@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "macros.html" as m %}
+{% macro icon(k) %}<svg class="hic" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% if k == 0 %}<rect x="18" y="6" width="28" height="11" rx="3" fill="currentColor"/><path d="M21 17v5c-4 2-6 5-6 9v21a6 6 0 0 0 6 6h22a6 6 0 0 0 6-6V31c0-4-2-7-6-9v-5"/><path d="M15 34h34M15 48h34"/>{% elif k == 1 %}<rect x="12" y="11" width="40" height="47" rx="6"/><rect x="23" y="5" width="18" height="12" rx="4" fill="currentColor"/><path d="m20 30 4 4 7-8M37 31h8M20 45l4 4 7-8M37 46h8"/>{% elif k == 2 %}<rect x="7" y="11" width="50" height="46" rx="7"/><path d="M7 25h50M20 5v12M44 5v12"/><path d="m22 41 7 7 14-14"/>{% else %}<path d="M32 9v46M20 55h24M12 17h40"/><path d="m12 17-8 20h16zM52 17l-8 20h16z"/><path d="M4 37a8 8 0 0 0 16 0M44 37a8 8 0 0 0 16 0"/>{% endif %}</svg>{% endmacro %}
+{% import "example.html" as x %}
+{% block main %}
+<section class="band hw0" aria-labelledby="hw"><h1 id="hw">How it works</h1><ol class="flow">{% for t in ["Pharmacies buy medicine", "Medicaid surveys what they paid", "We publish it every week", "You compare"] %}<li class="card">{{ icon(loop.index0) }}<span><i>{{ loop.index }}</i><b>{{ t }}</b></span></li>{% endfor %}</ol></section>
+<section class="band hwy"><h2>Why your price is different</h2><div class="card whb"><ol>
+<li class="k3"><b>The pharmacy's markup</b><span>Staff, rent and profit. Every pharmacy sets its own.</span></li>
+<li class="k2"><b>The dispensing fee</b><span>For counting, checking and handing over your medicine.</span></li>
+<li class="k1"><b>What the pharmacy paid</b><span>The only part this site shows.</span></li></ol>
+<p>Add them up and you have the pharmacy's price. Your insurance or a coupon can then change what <b>you</b> pay. The blocks are not drawn to scale, because the top two are different at every pharmacy.</p></div></section>
+<section class="band"><h2>Brand and generic, worked out</h2><p class="lead">The same medicine that is on the home page this hour.</p><div class="ph" data-hero="{{ hkey }}" data-step="1">{{ x.example(hero) }}</div></section>
+<section class="band" id="sources"><h2>Where the data comes from</h2><div class="ags">{% for n, u, w, o in agencies %}<div class="card ag lk"><h3><a class="go0" href="{{ u }}">{{ n }}</a></h3><dl><div><dt>What we use</dt><dd>{{ w }}</dd></div><div><dt>How often it updates</dt><dd>{{ o }}</dd></div></dl></div>{% endfor %}</div></section>
+<section class="band" id="freshness"><h2>How fresh is the data?</h2><p class="lead">Green means the newest file from that agency is here and we checked for a newer one on time.</p><div class="card nv0 fr"><!--fresh--></div></section>
+<section class="band"><h2>Questions</h2><div class="card faq">{% for q, a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div></section>
+{% endblock %}

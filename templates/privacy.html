@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block main %}
+{% set lock %}<svg class="lck" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><circle cx="12" cy="16" r="1.9" fill="#fff"/></svg>{% endset %}
+<section class="band pv0"><h1><b>0</b> <span>Medicines we know you looked up.</span></h1>
+<ul class="pvc">{% for t, x in [("Search", "Stays inside your browser"), ("Price check", "Erased when you close it"), ("My cabinet", "Saved only on this device"), ("Share buttons", "Do nothing until you press one")] %}<li class="card">{{ lock }}<div><h2>{{ t }}</h2><p>{{ x }}</p></div></li>{% endfor %}</ul></section>
+<section class="band pvw"><div class="card pvs" id="saved" aria-labelledby="svh"><h2 id="svh">Saved on this device right now</h2><div id="mcs" aria-live="polite"><p>This list needs JavaScript. Without it, this site saves nothing on your device.</p></div><button type="button" class="btn" id="mcx" hidden>Clear</button></div><div class="card pvl"><h2>In plain words</h2><ul>
+<li><b>We count page visits</b> with Google Analytics 4. It sets cookies: small files with a random number, so a second visit is not counted as a new person.</li>
+<li><b>Never sent to Google:</b> what you search, what you type in the price check and what is in your cabinet. On drug, brand, insulin, inhaler and cabinet pages, Google is told only "Drug page", never which one.</li>
+<li><b>What Google does get:</b> the other pages you open, your internet address and the kind of browser and device you use. Ad features are switched off.</li>
+<li><b>Our web host</b> receives the address of each page and your internet address, because it has to send you the page. We do not use that to learn who looked up what.</li>
+<li><b>No ads, no social media trackers, no account.</b> We never ask for your name, email, prescriptions or insurance.</li>
+<li><b>Share buttons</b> are plain links. Facebook or your phone company learns nothing unless you press one.</li>
+<li><b>On a shared computer,</b> switch on "Don't remember on this device" on the <a href="/cabinet/">cabinet page</a>. Your list is then forgotten when you close the tab.</li></ul></div></section>
+{% endblock %}

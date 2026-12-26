@@ -1,0 +1,11 @@
+.venv/
+site/
+site.new/
+site.old/
+data/raw/
+data/build/
+__pycache__/
+.DS_Store
+*.tmp*
+CLAUDE.md
+TODO.md

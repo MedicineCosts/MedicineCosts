@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% import "heroes.html" as h %}{% block main %}
+<div class="rtop"><h1>Rankings</h1><p>{{ lead }}</p></div>
+<nav class="jb" aria-label="Groups of rankings">{% for g in groups %}<a href="#{{ g.id }}">{{ g.h }}</a>{% endfor %}</nav>
+{% if spot %}<div class="ph" data-hero="{{ hkey }}">{{ h.rspot(hero) }}</div>{% endif %}
+{% for g in groups %}<section class="rsec" id="{{ g.id }}"><h2>{{ g.h }}</h2><p>{{ g.p }}</p>{{ m.rcards(g.cards) }}</section>{% endfor %}
+<section class="band">{{ m.share(path, "Rankings", site) }}<p class="note" style="margin:16px 0 0">{{ source }}</p></section>
+{% endblock %}
