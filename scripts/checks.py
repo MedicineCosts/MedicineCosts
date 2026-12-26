@@ -126,6 +126,9 @@ if __name__ == "__main__":
     if len(pairs) < 9 or not all(p[k] for p in pairs for k in ("slug", "what", "nums", "look")):
         bad.append(f"hero-pairs.json: {len(pairs)} drugs, or an empty part")
     bad += [f"hero-pairs.json: dead link {l}" for p in pairs for l in re.findall(r'href="(/[^"#]*)', p["what"] + p["nums"] + p["look"]) if l + "index.html" not in have]
+    css = (OUT / "style.css").read_text()
+    if "backdrop-filter" in css or any(re.search(r"animation|transition|opacity|filter|transform", b) for b in re.findall(r"[^{}]*(?:\.shapes|\.fog)[^{}]*\{([^}]*)\}", css)):
+        bad.append("style.css: the background cross must stand still, without a live blur")
     if rates < 5000:
         bad.append(f"only {rates} rounded rates found: the table check no longer reads the pages")
     if len(have) >= 19500:

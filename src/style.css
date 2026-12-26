@@ -1,7 +1,7 @@
 :root{color-scheme:light;--ink:#0b2a55;--soft:#3a557f;--line:#c9dbf0;--red:#e5231b;--up:#c4170f;--green:#006238;--green2:#006238;--gold:#7f520f;--gold2:#b7791f;--down:var(--green);--gen:var(--green);--brand:var(--gold);--navy2:#2c4f86;--tile:#e3eefa;--card:#ffffffa8;--cardb:#fffffff2;--shadow:inset 0 1px 0 #fff,0 18px 40px #1d4e9e24;--pane:#ffffff99;--side:48px;--gap:76px;--rad:36px;--bar:56px;--head:107px;--gut:max(var(--side),env(safe-area-inset-left),env(safe-area-inset-right),calc((100vw - 1344px)/2))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding:calc(var(--head) + 14px) 0 calc(var(--bar) + env(safe-area-inset-bottom) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));background:linear-gradient(180deg,#dcebf8,#bfd9ef);position:relative;color:var(--ink);font:400 18px/1.5 Atkinson,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;min-height:100vh}
+body{margin:0;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));background:linear-gradient(180deg,#d9ebfb,#bbdaf4);position:relative;color:var(--ink);font:400 18px/1.5 Atkinson,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;min-height:100vh}
 a{color:#123a75;text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--navy2);outline-offset:3px;border-radius:6px}
 h1,h2,h3,.x{line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
@@ -10,15 +10,11 @@ h1{font-size:clamp(34px,4.2vw,56px);line-height:1.02;overflow-wrap:anywhere}h2{f
 p{margin:0 0 12px;max-width:76ch}
 button,input,select{font-family:Atkinson,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .red{color:var(--red)}.upc{color:var(--up)}.downc{color:var(--down)}
-/* three layers: shapes that drift, fog with clear spots along the edges, then the page itself */
+/* three layers: blurred cross and circles, a light veil, then the page. Nothing here moves and nothing is blurred live: the pictures are blurred once by scripts/backdrop.py */
 .shapes,.fog{position:fixed;inset:0;pointer-events:none;z-index:-1}
 .shapes{overflow:clip}
-.shapes i{position:absolute;inset:0;background:url(/img/shapes-right.svg) right 0 top 0/720px 5640px repeat-y,url(/img/shapes-left.svg) left 0 top 0/560px 5640px repeat-y}
-.fog{background:#e4f0fb80;-webkit-backdrop-filter:blur(30px) saturate(1.2);backdrop-filter:blur(30px) saturate(1.2);--k:1;
---m:radial-gradient(ellipse calc(300px*var(--k)) 385px at 100% 390px,#0000 45%,#000),radial-gradient(ellipse calc(260px*var(--k)) 380px at 1% 1170px,#0000 45%,#000),radial-gradient(ellipse calc(280px*var(--k)) 385px at 97% 1950px,#0000 45%,#000),radial-gradient(ellipse calc(300px*var(--k)) 385px at 0% 2730px,#0000 45%,#000);
--webkit-mask:var(--m);mask:var(--m);-webkit-mask-size:100% 3120px;mask-size:100% 3120px;-webkit-mask-repeat:repeat-y;mask-repeat:repeat-y;-webkit-mask-composite:source-in;mask-composite:intersect}
-
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(calc(45% - 45vh))}}
+.shapes i{position:absolute;inset:0;background:url(/img/fog-right.webp) right 0 top 0/840px 3000px no-repeat,url(/img/fog-left.webp) left 0 top 0/680px 3000px no-repeat}
+.fog{background:#e4f0fb80}
 /* panes and cards */
 .band{margin:var(--gap) var(--gut) 0;padding:40px 36px;background:var(--pane);border:1.5px solid #ffffffd9;border-radius:var(--rad)}
 main>.band:first-child{margin-top:32px}.band.tight{margin-top:20px}
@@ -154,7 +150,7 @@ html:not(.js) .needjs{display:none!important}
 .only-s{display:none!important}
 @media(max-width:1240px){:root{--side:24px;--gap:56px}.hero{grid-template-columns:minmax(0,1fr);gap:22px}.duo{gap:16px}.side{gap:14px}.duo .bot{width:100px}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.moves{gap:20px}.mv{grid-template-columns:minmax(0,1fr)}.pr2 .bot{width:52px}}
 @media(max-width:980px){.grid,.grid.two{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}.duo .side:first-child{justify-content:flex-start}.side .pr{font-size:clamp(34px,9.4vw,60px)}.side .pr.lg{font-size:clamp(28px,7.6vw,48px)}.duo .bot{width:110px}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.four b{font-size:20px}}
-@media(max-width:760px){:root{--side:12px;--gap:44px;--rad:26px;--pane:#ffffffbd}.shapes i{background:url(/img/shapes-phone.svg) center top/390px 5640px repeat-y}.fog{--k:.5}.band{padding:26px 16px}
+@media(max-width:760px){:root{--side:12px;--gap:44px;--rad:26px;--pane:#ffffffbd}.shapes i{background:url(/img/fog-phone-wide.webp) center top/630px 3000px no-repeat}.band{padding:26px 16px}
 main>.band:first-child,.drugp>.band:first-child,.ph>.band:first-child{margin-top:20px}.hero{gap:18px}.hero .ecg{display:none}h1{font-size:clamp(32px,9.7vw,56px)}.hero p,.lead{font-size:18px}.cmp{margin-top:16px;padding:18px 16px 20px}.band .cmp{margin-top:18px}.mol{width:72px;height:72px;border-radius:16px}.mol.xl{width:96px;height:96px}
 .find input{min-height:60px;padding:0 18px;font-size:18px}.find .bar button{padding:0 18px;font-size:18px}
 .strip,.strip.n3{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;border-radius:28px}.strip div:nth-child(3){border-left:0}
@@ -272,7 +268,7 @@ html:has(.jb){scroll-padding-top:calc(var(--head) + 76px)}
 .cdot,.ctip{position:fixed;left:0;top:0;z-index:7;pointer-events:none}.cdot[hidden],.ctip[hidden]{display:none}.cdot{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:currentColor;border:2px solid #fff;box-shadow:0 1px 5px #0b2a5580}.ctip{padding:7px 12px;border-radius:12px;background:var(--ink);color:#fff;font-size:16px;line-height:1.25;white-space:nowrap;box-shadow:0 8px 20px #0b2a5559}.ctip b{display:block;font-size:18px}.ix{cursor:crosshair}.ix.kx,.lk,.lk .go0{touch-action:pan-y pinch-zoom}
 .ix.on .v{opacity:0}
 /* price changes page: same background as everywhere, but the fog has no clear openings, so the cross is always soft */
-.fog{-webkit-mask:none!important;mask:none!important}
+
 .sbar{display:flex;border-radius:18px;overflow:hidden;gap:3px;color:#fff;font-weight:700}.sbar span{min-width:0;padding:4px 10px;white-space:nowrap}.sbar i{font-style:normal}.sbar .u{background:var(--up)}.sbar .d{background:var(--green);text-align:right}
 .chero{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.6vh,28px);height:calc(100svh - var(--head) - var(--bar) - env(safe-area-inset-bottom) - 28px);max-height:760px}:is(main,.ph)>.band.chero{margin-top:14px;padding:clamp(12px,3vh,34px) 36px}
 .chero h1{font-size:clamp(28px,min(4.4vw,7.4vh),64px);line-height:1.05}.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}.chero p{margin:0}.cl>p{font-size:19px;line-height:1.35}
@@ -500,3 +496,4 @@ section:target>h2{display:inline-block;padding:4px 18px;border-radius:14px;backg
 .card.nv0.fr ul{list-style:none;margin:0!important;padding:0}.fr li{max-width:none}.band>h2+.card,.band>.lead+.card,.band>.lead+.ph{margin-top:20px}
 @media(min-width:761px){.hic{width:clamp(80px,min(12vw,24vh),200px)}.flow b{font-size:clamp(22px,2.5vw,40px)}}
 .hxt{max-width:none}
+@media(max-width:400px){.shapes i{background:url(/img/fog-phone.webp) center top/390px 3000px no-repeat}}
